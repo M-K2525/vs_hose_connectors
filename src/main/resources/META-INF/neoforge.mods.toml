@@ -7,7 +7,7 @@ config="vsfluidlink.tfmg.mixins.json"
 
 [[mods]]
 modId="vsfluidlink"
-version="0.2.2"
+version="0.2.3"
 displayName="VS Sable Hose Connectors"
 authors="M_K2525"
 logoFile="icon.png"

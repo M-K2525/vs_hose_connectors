@@ -62,7 +62,7 @@ final class GridTerminalBehaviour extends ElectricBehaviour {
                     && target.getTargetPos() != null && level.isLoaded(target.getTargetPos())
                     && VSLinkUtil.resolveBlockEntity(level, target.getTargetPos(), target.getTargetSpaceId(),
                             ElectricWireConnectorBlockEntity.class) == owner) {
-                double maxDistance = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDistance = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (VSLinkUtil.getWorldPos(level, owner.getBlockPos()).distanceToSqr(
                         VSLinkUtil.getWorldPos(level, target.getBlockPos())) <= maxDistance * maxDistance
                         && target.getBehaviour(TYPE) instanceof GridTerminalBehaviour candidate

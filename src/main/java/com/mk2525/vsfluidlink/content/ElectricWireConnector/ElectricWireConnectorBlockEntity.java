@@ -266,7 +266,7 @@ public class ElectricWireConnectorBlockEntity extends SmartBlockEntity implement
             Vec3 myPos = VSLinkUtil.getWorldPos(level, pos);
             Vec3 targetPosVec = VSLinkUtil.getWorldPos(level, blockEntity.targetPos);
 
-            double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+            double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
             if (myPos.distanceToSqr(targetPosVec) > maxDist * maxDist) {
                 BlockPos oldTarget = blockEntity.targetPos;
                 blockEntity.setTarget(null, null);

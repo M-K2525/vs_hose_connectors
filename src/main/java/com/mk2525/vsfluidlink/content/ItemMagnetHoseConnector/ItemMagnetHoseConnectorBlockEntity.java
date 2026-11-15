@@ -200,7 +200,7 @@ public class ItemMagnetHoseConnectorBlockEntity extends KineticBlockEntity {
                 VSLinkUtil.WorldTransform myTransform = getWorldTransform(false);
                 VSLinkUtil.WorldTransform targetTransform = ((ItemMagnetHoseConnectorBlockEntity)targetBe).getWorldTransform(false);
 
-                double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (myTransform.position.distanceToSqr(targetTransform.position) > maxDist * maxDist) {
                     disconnect();
                     return;

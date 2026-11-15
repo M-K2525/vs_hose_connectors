@@ -176,7 +176,8 @@ public class ItemHoseConnectorBlock extends DirectionalKineticBlock implements I
                 Vec3 pos1 = VSLinkUtil.getWorldPos(level, firstPos);
                 Vec3 pos2 = VSLinkUtil.getWorldPos(level, pos);
 
-                if (pos1.distanceToSqr(pos2) > 100.0) {
+                double maxDist = VsFluidLinkConfig.maxLinkDistance();
+                if (pos1.distanceToSqr(pos2) > maxDist * maxDist) {
                     player.displayClientMessage(Component.translatable("vsfluidlink.message.distance_too_far"), true);
                     level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1.0f, 1.0f);
                     tag.remove("LinkPos");

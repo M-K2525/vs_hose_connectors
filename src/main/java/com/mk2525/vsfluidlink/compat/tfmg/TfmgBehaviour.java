@@ -105,7 +105,7 @@ public final class TfmgBehaviour extends BlockEntityBehaviour {
                 || target.getTargetPos() == null || !getWorld().isLoaded(target.getTargetPos())
                 || VSLinkUtil.resolveBlockEntity(getWorld(), target.getTargetPos(), target.getTargetSpaceId(),
                         ElectricWireConnectorBlockEntity.class) != owner) return null;
-        double distance = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+        double distance = VsFluidLinkConfig.linkDisconnectionDistance();
         return VSLinkUtil.getWorldPos(getWorld(), getPos()).distanceToSqr(
                 VSLinkUtil.getWorldPos(getWorld(), target.getBlockPos())) <= distance * distance ? remote.tfmg() : null;
     }

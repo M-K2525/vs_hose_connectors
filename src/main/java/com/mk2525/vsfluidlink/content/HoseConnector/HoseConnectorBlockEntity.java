@@ -174,7 +174,7 @@ public class HoseConnectorBlockEntity extends BlockEntity implements IHaveHoveri
             Vec3 myPos = getWorldPos(level, pos, false);
             Vec3 targetPosVec = getWorldPos(level, blockEntity.targetPos, false);
 
-            double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+            double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
             if (myPos.distanceToSqr(targetPosVec) > maxDist * maxDist) {
                 BlockPos oldTarget = blockEntity.targetPos;
                 blockEntity.setTarget(null, null);
