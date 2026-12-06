@@ -82,7 +82,7 @@ public class MagnetHoseConnectorBlockEntity extends HoseConnectorBlockEntity {
 
             if (currentTarget != null) {
                 BlockEntity targetBe = level.getBlockEntity(currentTarget);
-                double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (!(targetBe instanceof MagnetHoseConnectorBlockEntity) || !level.isLoaded(currentTarget) || VSLinkUtil.getWorldPos(level, pos).distanceToSqr(VSLinkUtil.getWorldPos(level, currentTarget)) > maxDist * maxDist) {
                     disconnect(level, pos, blockEntity);
                     return;

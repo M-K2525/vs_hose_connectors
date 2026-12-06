@@ -81,7 +81,7 @@ public class ElectricMagnetWireConnectorBlockEntity extends ElectricWireConnecto
 
             if (currentTarget != null) {
                 BlockEntity targetBe = level.getBlockEntity(currentTarget);
-                double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (!(targetBe instanceof ElectricMagnetWireConnectorBlockEntity) || !level.isLoaded(currentTarget) || VSLinkUtil.getWorldPos(level, pos).distanceToSqr(VSLinkUtil.getWorldPos(level, currentTarget)) > maxDist * maxDist) {
                     disconnect(level, pos, blockEntity);
                     return;

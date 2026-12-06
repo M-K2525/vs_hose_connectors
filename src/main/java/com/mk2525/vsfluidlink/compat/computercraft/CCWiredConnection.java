@@ -74,7 +74,7 @@ final class CCWiredConnection implements WiredConnection, WiredElement {
             var target = VSLinkUtil.findReciprocalLink(level, owner.getBlockPos(), owner.getTargetPos(),
                     ElectricWireConnectorBlockEntity.class, ElectricWireConnectorBlockEntity::getTargetPos);
             if (target != null && target != owner && !target.isRemoved()) {
-                double maxDistance = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDistance = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (getPosition().distanceToSqr(VSLinkUtil.getWorldPos(target.getLevel(), target.getBlockPos()))
                         <= maxDistance * maxDistance) {
                     desired = (CCWiredConnection) target.getWiredConnection();

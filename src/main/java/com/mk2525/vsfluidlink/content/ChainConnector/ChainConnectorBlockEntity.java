@@ -259,7 +259,7 @@ public class ChainConnectorBlockEntity extends KineticBlockEntity {
                 Vec3 myPos = VSLinkUtil.getWorldPos(level, worldPosition);
                 Vec3 targetPosVec = VSLinkUtil.getWorldPos(level, targetPos);
 
-                double maxDist = VsFluidLinkConfig.SERVER.maxLinkDistance.get();
+                double maxDist = VsFluidLinkConfig.linkDisconnectionDistance();
                 if (myPos.distanceToSqr(targetPosVec) > maxDist * maxDist) {
                     BlockPos oldTarget = targetPos;
                     setTargetPos(null);

@@ -40,4 +40,17 @@ class ServerConfigScreenTest {
         assertTrue(ServerConfigScreen.rowsPerPage(240) < 8);
         assertTrue(ServerConfigScreen.rowsPerPage(480) >= 8);
     }
+
+    @Test void distanceAndAngleNumericFieldsExposeMatchingTooltipKeys() {
+        var options = ServerConfigScreen.configOptions().stream()
+                .collect(java.util.stream.Collectors.toMap(ServerConfigScreen.Option::key, option -> option));
+        assertEquals("maxLinkDistance.tooltip", ServerConfigScreen.tooltipKey(options.get("maxLinkDistance")));
+        assertEquals("linkDisconnectionDistance.tooltip", ServerConfigScreen.tooltipKey(options.get("linkDisconnectionDistance")));
+        assertEquals("magnetMaxConnectionAngle.tooltip", ServerConfigScreen.tooltipKey(options.get("magnetMaxConnectionAngle")));
+        assertEquals("magnetDisconnectionAngle.tooltip", ServerConfigScreen.tooltipKey(options.get("magnetDisconnectionAngle")));
+        assertEquals("magnetChainDisconnectionAngle.tooltip", ServerConfigScreen.tooltipKey(options.get("magnetChainDisconnectionAngle")));
+        assertEquals("restart", ServerConfigScreen.tooltipKey(options.get("fluidCapacity")));
+        assertNull(ServerConfigScreen.tooltipKey(options.get("magnetScanDistance")));
+        assertNull(ServerConfigScreen.tooltipKey(options.get("magnetScanRadius")));
+    }
 }

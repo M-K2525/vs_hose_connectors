@@ -532,7 +532,7 @@ class TfmgNetworkTest {
             assertEquals(a.getBlockPos().asLong(), a.getPos());
             assertEquals(b.getBlockPos().asLong(), b.getPos());
             h.spatial.when(() -> VSLinkUtil.getWorldPos(h.level, b.getBlockPos()))
-                    .thenReturn(new Vec3(VsFluidLinkConfig.SERVER.maxLinkDistance.get() + 1, 64, 0));
+                    .thenReturn(new Vec3(VsFluidLinkConfig.linkDisconnectionDistance() + 1, 64, 0));
             a.tfmg().refresh();
             assertEquals(0, load.getData().getVoltage());
         }

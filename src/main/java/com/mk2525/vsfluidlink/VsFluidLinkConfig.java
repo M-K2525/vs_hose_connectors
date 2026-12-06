@@ -7,6 +7,8 @@ public class VsFluidLinkConfig {
     public static final int DEFAULT_FLUID_CAPACITY = 1000;
     public static final int DEFAULT_ITEM_SLOTS = 1;
     public static final int DEFAULT_ENERGY_CAPACITY = 100000;
+    public static final double DEFAULT_MAX_LINK_DISTANCE = 10.0;
+    public static final double DEFAULT_LINK_DISCONNECTION_DISTANCE = 10.0;
     public static final double DEFAULT_MAGNET_CONNECTION_ANGLE = 45.0;
     public static final double DEFAULT_MAGNET_DISCONNECTION_ANGLE = 90.0;
     public static final double DEFAULT_MAGNET_CHAIN_DISCONNECTION_ANGLE = 90.0;
@@ -51,6 +53,14 @@ public class VsFluidLinkConfig {
         return SERVER_SPEC.isLoaded() ? SERVER.wrenchRightClickAction.get() : WrenchRightClickAction.ROTATE;
     }
 
+    public static double maxLinkDistance() {
+        return SERVER_SPEC.isLoaded() ? SERVER.maxLinkDistance.get() : DEFAULT_MAX_LINK_DISTANCE;
+    }
+
+    public static double linkDisconnectionDistance() {
+        return SERVER_SPEC.isLoaded() ? SERVER.linkDisconnectionDistance.get() : DEFAULT_LINK_DISCONNECTION_DISTANCE;
+    }
+
     public static boolean shouldMagnetDisconnect(double facingDot, boolean chain) {
         double angle = chain
                 ? (SERVER_SPEC.isLoaded() ? SERVER.magnetChainDisconnectionAngle.get() : DEFAULT_MAGNET_CHAIN_DISCONNECTION_ANGLE)
@@ -60,6 +70,7 @@ public class VsFluidLinkConfig {
 
     public static class ServerConfig {
         public final ForgeConfigSpec.DoubleValue maxLinkDistance;
+        public final ForgeConfigSpec.DoubleValue linkDisconnectionDistance;
         public final ForgeConfigSpec.IntValue magnetScanDistance;
         public final ForgeConfigSpec.IntValue magnetScanRadius;
         public final ForgeConfigSpec.DoubleValue magnetMaxConnectionAngle;
@@ -90,8 +101,14 @@ public class VsFluidLinkConfig {
 
             maxLinkDistance = builder
                     .translation("vsfluidlink.configuration.maxLinkDistance")
-                    .comment("Maximum distance between connected blocks before the link breaks.")
-                    .defineInRange("maxLinkDistance", 10.0, 1.0, 300.0);
+                    .comment("Maximum distance in blocks when manually linking two connectors.")
+                    .defineInRange("maxLinkDistance", DEFAULT_MAX_LINK_DISTANCE, 1.0, 300.0);
+
+            linkDisconnectionDistance = builder
+                    .translation("vsfluidlink.configuration.linkDisconnectionDistance")
+                    .comment("Maximum distance in blocks between connected blocks before the link breaks.",
+                            "Should be greater than or equal to maxLinkDistance to avoid immediate disconnection after linking.")
+                    .defineInRange("linkDisconnectionDistance", DEFAULT_LINK_DISCONNECTION_DISTANCE, 1.0, 300.0);
 
             magnetScanDistance = builder
                     .translation("vsfluidlink.configuration.magnetScanDistance")

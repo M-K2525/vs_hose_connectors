@@ -41,6 +41,7 @@ public final class ServerConfigScreen extends Screen {
                 new Option("connectWithoutWrench", config.connectWithoutWrench, false),
                 new Option("wrenchRightClickAction", config.wrenchRightClickAction, false),
                 new Option("maxLinkDistance", config.maxLinkDistance, false),
+                new Option("linkDisconnectionDistance", config.linkDisconnectionDistance, false),
                 new Option("magnetScanDistance", config.magnetScanDistance, false),
                 new Option("magnetScanRadius", config.magnetScanRadius, false),
                 new Option("magnetMaxConnectionAngle", config.magnetMaxConnectionAngle, false),
@@ -73,6 +74,15 @@ public final class ServerConfigScreen extends Screen {
 
     private static Component text(String key) {
         return Component.translatable("vsfluidlink.configuration." + key);
+    }
+
+    static String tooltipKey(Option option) {
+        if (option.buffer()) return "restart";
+        String key = option.key();
+        if (key.equals("maxLinkDistance") || key.equals("linkDisconnectionDistance") || key.endsWith("Angle")) {
+            return key + ".tooltip";
+        }
+        return null;
     }
 
     private static boolean canEdit() {
@@ -117,8 +127,8 @@ public final class ServerConfigScreen extends Screen {
                     input.setMaxLength(32);
                     input.setValue(draft.get(option));
                     input.setResponder(value -> draft.put(option, value));
-                    if (option.buffer()) input.setTooltip(Tooltip.create(text("restart")));
-                    else if (option.key().endsWith("Angle")) input.setTooltip(Tooltip.create(text(option.key() + ".tooltip")));
+                    String tooltipKey = tooltipKey(option);
+                    if (tooltipKey != null) input.setTooltip(Tooltip.create(text(tooltipKey)));
                     addRenderableWidget(input);
                 }
             }
